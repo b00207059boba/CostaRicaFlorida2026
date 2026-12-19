@@ -731,47 +731,147 @@
     }
   }
 
-  // 行前物品清單（依 PDF 原始分類完整建立，支援雙欄獨立勾選與 localStorage 自動儲存）
   const PACKING_DATA = [
     {
-      category: "📄 Documents",
-      items: ["Passport", "Driver License", "Credit / Debit Cards", "Cash", "Offline Map", "Insurance Card", "Cellular Data", "Covid Vaccination Card"]
+      category: "📄 證件與文件(Documents)",
+      items: [
+        "護照(Passport)",
+        "駕照(Driver License)",
+        "信用卡／金融卡(Credit / Debit Cards)",
+        "現金(Cash)",
+        "離線地圖(Offline Map)",
+        "保險卡(Insurance Card)",
+        "行動網路／漫遊(Cellular Data)",
+        "疫苗接種卡(Covid Vaccination Card)"
+      ]
     },
     {
-      category: "👕 Clothes & Shoes",
-      items: ["Jackets", "Pajamas", "Sun Dresses", "Sweater", "Pants / Leggings / Belts", "T-shirts", "Bras / Undies / Thinx", "Sneakers / Hiking boots", "Flip-flops", "Socks", "Shorts / Skirts", "Slippers", "Hats / Cap / Accessories", "Sunglasses / cover up"]
+      category: "👕 衣物與鞋履(Clothes & Shoes)",
+      items: [
+        "外套(Jackets)",
+        "睡衣(Pajamas)",
+        "洋裝(Sun Dresses)",
+        "毛衣(Sweater)",
+        "長褲／內搭褲／皮帶(Pants / Leggings / Belts)",
+        "T恤(T-shirts)",
+        "內衣褲／經期褲(Bras / Undies / Thinx)",
+        "運動鞋／登山鞋(Sneakers / Hiking boots)",
+        "夾腳拖(Flip-flops)",
+        "襪子(Socks)",
+        "短褲／裙子(Shorts / Skirts)",
+        "室內拖鞋(Slippers)",
+        "帽子／配件(Hats / Cap / Accessories)",
+        "太陽眼鏡／罩衫(Sunglasses / cover up)"
+      ]
     },
     {
-      category: "🏖️ For Beach & Hot Weather",
-      items: ["Water Shoes", "Bikini / Beach Wear", "Bikini Cover-Up", "SunScreen", "Snorkeling Mask / Goggles", "UV Protection Arm Sleeves", "Beach Bag / Dry Bag", "Wet Bag"]
+      category: "🏖️ 海邊與炎熱天氣(For Beach & Hot Weather)",
+      items: [
+        "溯溪鞋／水鞋(Water Shoes)",
+        "比基尼／泳裝(Bikini / Beach Wear)",
+        "泳衣罩衫(Bikini Cover-Up)",
+        "防曬乳(SunScreen)",
+        "浮潛面鏡／蛙鏡(Snorkeling Mask / Goggles)",
+        "防曬袖套(UV Protection Arm Sleeves)",
+        "沙灘包／防水袋(Beach Bag / Dry Bag)",
+        "濕衣袋(Wet Bag)"
+      ]
     },
     {
-      category: "🌧️ For Winter & Cold Weather & Rain",
-      items: ["Gloves", "Thermal Socks", "Umbrella / Rain Coat", "Insect Repellent", "Hand / Foot / Back Warmer", "Hat / Beanie", "Mask", "Scarf", "Thermal Underwear / pants", "Jacket for Winter"]
+      category: "🌧️ 冬季保暖與雨具(For Winter & Cold Weather & Rain)",
+      items: [
+        "手套(Gloves)",
+        "保暖襪(Thermal Socks)",
+        "雨傘／雨衣(Umbrella / Rain Coat)",
+        "防蚊液(Insect Repellent)",
+        "暖暖包(Hand / Foot / Back Warmer)",
+        "毛帽(Hat / Beanie)",
+        "口罩(Mask)",
+        "圍巾(Scarf)",
+        "發熱衣／發熱褲(Thermal Underwear / pants)",
+        "冬衣外套(Jacket for Winter)"
+      ]
     },
     {
-      category: "📱 Technology",
-      items: ["Battery", "Insta360", "Tripod", "Camera", "Camera Charger", "Waterproof Camera", "GoPro", "Memory Card", "iPhone / strap", "iPhone Charger", "Waterproof Phone Case", "iPad / Laptop / mouse"]
+      category: "📱 電子產品(Technology)",
+      items: [
+        "行動電源／電池(Battery)",
+        "全景相機(Insta360)",
+        "腳架(Tripod)",
+        "相機(Camera)",
+        "相機充電器(Camera Charger)",
+        "防水相機(Waterproof Camera)",
+        "運動相機(GoPro)",
+        "記憶卡(Memory Card)",
+        "手機／掛繩(iPhone / strap)",
+        "手機充電器(iPhone Charger)",
+        "手機防水袋(Waterproof Phone Case)",
+        "平板／筆電／滑鼠(iPad / Laptop / mouse)"
+      ]
     },
     {
-      category: "🧴 Toiletries",
-      items: ["Shampoo / Conditioner", "Face Wash", "Make Up / Remover", "Curling Iron", "Lip Balm", "Hair Brush", "Toner / Cream / Lotion", "Toothbrush / Toothpaste", "Hair Dryer", "Razor / Back Scrubber", "Contact Lens", "Tampon", "Hand Sanitizer", "Hair Ties / Clips", "Cleaning gloves", "SunScreen"]
+      category: "🧴 盥洗與個人用品(Toiletries)",
+      items: [
+        "洗髮精／潤髮乳(Shampoo / Conditioner)",
+        "洗面乳(Face Wash)",
+        "化妝品／卸妝用品(Make Up / Remover)",
+        "電捲棒(Curling Iron)",
+        "護唇膏(Lip Balm)",
+        "梳子(Hair Brush)",
+        "化妝水／乳霜／乳液(Toner / Cream / Lotion)",
+        "牙刷／牙膏(Toothbrush / Toothpaste)",
+        "吹風機(Hair Dryer)",
+        "刮鬍刀／洗澡刷(Razor / Back Scrubber)",
+        "隱形眼鏡(Contact Lens)",
+        "衛生棉條(Tampon)",
+        "乾洗手(Hand Sanitizer)",
+        "髮圈／髮夾(Hair Ties / Clips)",
+        "清潔手套(Cleaning gloves)",
+        "防曬乳(SunScreen)"
+      ]
     },
     {
-      category: "👔 For Business Formal",
-      items: ["Formal Shoes", "Formal Clothing", "Earrings / Necklace"]
+      category: "👔 正式服裝(For Business Formal)",
+      items: [
+        "皮鞋／正式鞋(Formal Shoes)",
+        "正式服裝(Formal Clothing)",
+        "耳環／項鍊(Earrings / Necklace)"
+      ]
     },
     {
-      category: "✈️ Flight",
-      items: ["Large Travel Bag", "Mask", "Foot rest", "Hand warmer", "Water", "Kettle", "Chair", "Pillow"]
+      category: "✈️ 搭機用品(Flight)",
+      items: [
+        "大型旅行袋(Large Travel Bag)",
+        "口罩(Mask)",
+        "腳靠墊(Foot rest)",
+        "暖暖包(Hand warmer)",
+        "水(Water)",
+        "快煮壺(Kettle)",
+        "折疊椅(Chair)",
+        "頸枕／枕頭(Pillow)"
+      ]
     },
     {
-      category: "💊 Food / Medication",
-      items: ["Instant (Cup) Noodles", "Utensils / Chopsticks", "Snacks / Supplement", "For Height", "For Dizziness", "For Stomach", "For Headache"]
+      category: "💊 食物與藥品(Food / Medication)",
+      items: [
+        "泡麵(Instant (Cup) Noodles)",
+        "餐具／筷子(Utensils / Chopsticks)",
+        "零食／保健品(Snacks / Supplement)",
+        "高山症藥(For Height)",
+        "暈車藥(For Dizziness)",
+        "腸胃藥(For Stomach)",
+        "止痛藥(For Headache)"
+      ]
     },
     {
-      category: "🥾 Hiking",
-      items: ["Trekking Poles", "Ankle Brace", "Water bottle", "Hiking boots"]
+      category: "🥾 健行用品(Hiking)",
+      items: [
+        "登山杖(Trekking Poles)",
+        "護踝(Ankle Brace)",
+        "水壺(Water bottle)",
+        "登山鞋(Hiking boots)",
+        "望遠鏡(Binoculars)"
+      ]
     }
   ];
 
@@ -863,4 +963,3 @@
 </script>
 </body>
 </html>
-```[cite: 5]
