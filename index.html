@@ -253,6 +253,103 @@
     margin-left: 4px;
   }
 
+  /* Checklist */
+  .checklist-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 10px 14px;
+    background: var(--surface-2);
+    border-radius: 12px;
+    font-size: 0.88rem;
+  }
+  .checklist-progress {
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .btn-reset {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-reset:hover {
+    border-color: var(--warm);
+    color: var(--warm);
+  }
+  .checklist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 14px;
+  }
+  .pack-group {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .pack-group-header {
+    background: var(--surface-2);
+    padding: 9px 12px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .pack-cols {
+    display: flex;
+    gap: 12px;
+    font-size: 0.74rem;
+    color: var(--muted);
+    font-weight: 700;
+    padding-right: 4px;
+  }
+  .pack-cols span { width: 32px; text-align: center; }
+  .pack-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 12px;
+    border-bottom: 1px dashed var(--border);
+    font-size: 0.88rem;
+    gap: 8px;
+  }
+  .pack-row:last-child { border-bottom: none; }
+  .pack-row:hover { background: var(--surface-2); }
+  .pack-item-name { flex: 1; }
+  .pack-checks {
+    display: flex;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .pack-checks label {
+    width: 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    padding: 2px 0;
+  }
+  .pack-checks input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  .pack-row.all-done .pack-item-name {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+
   /* Tips */
   .tips-grid {
     display: grid;
@@ -294,6 +391,7 @@
 
   <nav class="quick-nav">
     <a href="#itinerary">逐日行程</a>
+    <a href="#packing">行前物品清單</a>
     <a href="#tips">實用貼士</a>
   </nav>
 
@@ -536,7 +634,7 @@
     </details>
 
     <!-- Day 10 -->
-    <details class="day-card" open>
+    <details class="day-card">
       <summary>
         <div class="day-head-left">
           <span class="day-badge">DAY 10 · 1/1（週五·元旦）· EST (UTC-5)</span>
@@ -589,6 +687,16 @@
     </details>
   </section>
 
+  <!-- 行前物品清單 -->
+  <section id="packing" class="card">
+    <div class="section-title">🧳 行前物品清單（Helen &amp; Jeff 雙欄勾選 · 自動儲存）</div>
+    <div class="checklist-toolbar">
+      <div class="checklist-progress" id="pack-progress">已勾選：0 / 0</div>
+      <button class="btn-reset" onclick="resetPackingList()">重設全部勾選</button>
+    </div>
+    <div class="checklist-grid" id="packing-grid"></div>
+  </section>
+
   <!-- 實用貼士 -->
   <section id="tips" class="card">
     <div class="section-title">💡 實用貼士與特別裝備</div>
@@ -622,6 +730,137 @@
       btn.textContent = route.classList.contains('show') ? '🗺️ 收合當日路線' : '🗺️ 展開當日路線';
     }
   }
+
+  // 行前物品清單（依 PDF 原始分類完整建立，支援雙欄獨立勾選與 localStorage 自動儲存）
+  const PACKING_DATA = [
+    {
+      category: "📄 Documents",
+      items: ["Passport", "Driver License", "Credit / Debit Cards", "Cash", "Offline Map", "Insurance Card", "Cellular Data", "Covid Vaccination Card"]
+    },
+    {
+      category: "👕 Clothes & Shoes",
+      items: ["Jackets", "Pajamas", "Sun Dresses", "Sweater", "Pants / Leggings / Belts", "T-shirts", "Bras / Undies / Thinx", "Sneakers / Hiking boots", "Flip-flops", "Socks", "Shorts / Skirts", "Slippers", "Hats / Cap / Accessories", "Sunglasses / cover up"]
+    },
+    {
+      category: "🏖️ For Beach & Hot Weather",
+      items: ["Water Shoes", "Bikini / Beach Wear", "Bikini Cover-Up", "SunScreen", "Snorkeling Mask / Goggles", "UV Protection Arm Sleeves", "Beach Bag / Dry Bag", "Wet Bag"]
+    },
+    {
+      category: "🌧️ For Winter & Cold Weather & Rain",
+      items: ["Gloves", "Thermal Socks", "Umbrella / Rain Coat", "Insect Repellent", "Hand / Foot / Back Warmer", "Hat / Beanie", "Mask", "Scarf", "Thermal Underwear / pants", "Jacket for Winter"]
+    },
+    {
+      category: "📱 Technology",
+      items: ["Battery", "Insta360", "Tripod", "Camera", "Camera Charger", "Waterproof Camera", "GoPro", "Memory Card", "iPhone / strap", "iPhone Charger", "Waterproof Phone Case", "iPad / Laptop / mouse"]
+    },
+    {
+      category: "🧴 Toiletries",
+      items: ["Shampoo / Conditioner", "Face Wash", "Make Up / Remover", "Curling Iron", "Lip Balm", "Hair Brush", "Toner / Cream / Lotion", "Toothbrush / Toothpaste", "Hair Dryer", "Razor / Back Scrubber", "Contact Lens", "Tampon", "Hand Sanitizer", "Hair Ties / Clips", "Cleaning gloves", "SunScreen"]
+    },
+    {
+      category: "👔 For Business Formal",
+      items: ["Formal Shoes", "Formal Clothing", "Earrings / Necklace"]
+    },
+    {
+      category: "✈️ Flight",
+      items: ["Large Travel Bag", "Mask", "Foot rest", "Hand warmer", "Water", "Kettle", "Chair", "Pillow"]
+    },
+    {
+      category: "💊 Food / Medication",
+      items: ["Instant (Cup) Noodles", "Utensils / Chopsticks", "Snacks / Supplement", "For Height", "For Dizziness", "For Stomach", "For Headache"]
+    },
+    {
+      category: "🥾 Hiking",
+      items: ["Trekking Poles", "Ankle Brace", "Water bottle", "Hiking boots"]
+    }
+  ];
+
+  const STORAGE_KEY = 'cr_fl_2026_packing_v1';
+
+  function loadState() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveState(state) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  function renderPackingList() {
+    const grid = document.getElementById('packing-grid');
+    if (!grid) return;
+    const state = loadState();
+    grid.innerHTML = '';
+
+    PACKING_DATA.forEach((group, gIdx) => {
+      const box = document.createElement('div');
+      box.className = 'pack-group';
+
+      const header = document.createElement('div');
+      header.className = 'pack-group-header';
+      header.innerHTML = `<span>${group.category}</span><span class="pack-cols"><span>Helen</span><span>Jeff</span></span>`;
+      box.appendChild(header);
+
+      group.items.forEach((item, iIdx) => {
+        const keyH = `g${gIdx}_i${iIdx}_H`;
+        const keyJ = `g${gIdx}_i${iIdx}_J`;
+        const checkedH = !!state[keyH];
+        const checkedJ = !!state[keyJ];
+
+        const row = document.createElement('div');
+        row.className = 'pack-row' + (checkedH && checkedJ ? ' all-done' : '');
+
+        row.innerHTML = `
+          <span class="pack-item-name">${item}</span>
+          <span class="pack-checks">
+            <label title="Helen"><input type="checkbox" data-key="${keyH}" ${checkedH ? 'checked' : ''}></label>
+            <label title="Jeff"><input type="checkbox" data-key="${keyJ}" ${checkedJ ? 'checked' : ''}></label>
+          </span>
+        `;
+
+        row.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            const cur = loadState();
+            cur[cb.dataset.key] = cb.checked;
+            saveState(cur);
+            const bothDone = !!cur[keyH] && !!cur[keyJ];
+            row.classList.toggle('all-done', bothDone);
+            updateProgress();
+          });
+        });
+
+        box.appendChild(row);
+      });
+
+      grid.appendChild(box);
+    });
+
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const all = document.querySelectorAll('#packing-grid input[type="checkbox"]');
+    const checked = document.querySelectorAll('#packing-grid input[type="checkbox"]:checked');
+    const el = document.getElementById('pack-progress');
+    if (el) {
+      el.textContent = `已勾選：${checked.length} / ${all.length}`;
+    }
+  }
+
+  function resetPackingList() {
+    if (confirm('確定要清除所有行前物品清單的勾選紀錄嗎？')) {
+      saveState({});
+      renderPackingList();
+    }
+  }
+
+  renderPackingList();
 </script>
 </body>
 </html>
+```[cite: 5]
