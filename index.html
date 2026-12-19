@@ -15,8 +15,9 @@
     --accent-soft: #e3f2ec;
     --warm: #d97706;
     --warm-soft: #fef3c7;
-    --danger: #b91c1c;
-    --danger-soft: #fee2e2;
+    --gear-bg: #eef6f9;
+    --gear-border: #b8dce8;
+    --gear-text: #164e63;
     --border: #ddd8cb;
     --shadow: 0 4px 16px rgba(20, 35, 28, 0.06);
   }
@@ -31,8 +32,9 @@
       --accent-soft: #1a382c;
       --warm: #fbbf24;
       --warm-soft: #3a2f15;
-      --danger: #f87171;
-      --danger-soft: #3b1d1d;
+      --gear-bg: #142a33;
+      --gear-border: #285161;
+      --gear-text: #bae6fd;
       --border: #2c3d35;
       --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
     }
@@ -123,116 +125,6 @@
     align-items: center;
     gap: 8px;
   }
-
-  /* Focus Countdown Card */
-  .focus-card {
-    background: linear-gradient(135deg, var(--accent-soft), var(--surface));
-    border: 2px solid var(--accent);
-  }
-  .focus-meta {
-    font-size: 0.85rem;
-    color: var(--accent);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
-    margin-bottom: 6px;
-  }
-  .focus-event {
-    font-size: 1.25rem;
-    font-weight: 800;
-    margin-bottom: 4px;
-  }
-  .focus-time {
-    font-size: 0.92rem;
-    color: var(--muted);
-    margin-bottom: 14px;
-  }
-  .countdown-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-  }
-  .cd-box {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 12px 6px;
-    text-align: center;
-  }
-  .cd-num {
-    font-size: clamp(1.5rem, 5vw, 2.2rem);
-    font-weight: 800;
-    color: var(--accent);
-    font-variant-numeric: tabular-nums;
-    line-height: 1.1;
-  }
-  .cd-label {
-    font-size: 0.78rem;
-    color: var(--muted);
-    margin-top: 4px;
-  }
-  .tz-note {
-    font-size: 0.8rem;
-    color: var(--muted);
-    margin-top: 10px;
-    text-align: right;
-  }
-
-  /* SVG Map */
-  .map-wrap {
-    width: 100%;
-    overflow-x: auto;
-    background: var(--surface-2);
-    border-radius: 14px;
-    padding: 12px;
-    border: 1px dashed var(--border);
-  }
-  .map-legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px 16px;
-    font-size: 0.82rem;
-    color: var(--muted);
-    margin-top: 10px;
-  }
-  .legend-dot {
-    display: inline-block;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    margin-right: 5px;
-    vertical-align: middle;
-  }
-
-  /* Core Bookings Grid */
-  .booking-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 12px;
-  }
-  .b-item {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 12px 14px;
-    font-size: 0.9rem;
-  }
-  .b-tag {
-    display: inline-block;
-    font-size: 0.74rem;
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: var(--accent-soft);
-    color: var(--accent);
-    margin-bottom: 6px;
-  }
-  .b-tag.flight { background: #e0f2fe; color: #0369a1; }
-  @media (prefers-color-scheme: dark) {
-    .b-tag.flight { background: #0c354c; color: #7dd3fc; }
-  }
-  .b-title { font-weight: 700; margin-bottom: 4px; }
-  .b-detail { font-size: 0.84rem; color: var(--muted); }
 
   /* Day Accordion */
   details.day-card {
@@ -330,6 +222,16 @@
   .tl-content { font-size: 0.92rem; }
   .tl-place { font-weight: 700; }
   .tl-note { font-size: 0.84rem; color: var(--muted); margin-top: 2px; }
+  .tl-gear {
+    margin-top: 6px;
+    padding: 6px 10px;
+    background: var(--gear-bg);
+    border: 1px solid var(--gear-border);
+    border-radius: 8px;
+    font-size: 0.82rem;
+    color: var(--gear-text);
+    line-height: 1.45;
+  }
   .pill-warn {
     display: inline-block;
     font-size: 0.72rem;
@@ -375,7 +277,6 @@
 
   @media (max-width: 520px) {
     .tl-row { grid-template-columns: 1fr; gap: 2px; }
-    .countdown-grid { gap: 6px; }
   }
 </style>
 </head>
@@ -392,146 +293,9 @@
 <div class="container">
 
   <nav class="quick-nav">
-    <a href="#focus">此刻關注</a>
-    <a href="#map">手繪路線圖</a>
-    <a href="#bookings">核心預訂</a>
     <a href="#itinerary">逐日行程</a>
     <a href="#tips">實用貼士</a>
   </nav>
-
-  <!-- 此刻關注 -->
-  <section id="focus" class="card focus-card">
-    <div class="focus-meta">⏱️ 此刻關注 · 下一個行程事件</div>
-    <div class="focus-event" id="focusEventName">計算中...</div>
-    <div class="focus-time" id="focusEventTime">--</div>
-    <div class="countdown-grid">
-      <div class="cd-box"><div class="cd-num" id="cdDays">00</div><div class="cd-label">天</div></div>
-      <div class="cd-box"><div class="cd-num" id="cdHours">00</div><div class="cd-label">時</div></div>
-      <div class="cd-box"><div class="cd-num" id="cdMins">00</div><div class="cd-label">分</div></div>
-      <div class="cd-box"><div class="cd-num" id="cdSecs">00</div><div class="cd-label">秒</div></div>
-    </div>
-    <div class="tz-note" id="tzNote">所有倒數皆依事件所在 IANA 時區（CST / EST）精準計算，跨時區開啟不跑偏。</div>
-  </section>
-
-  <!-- 手繪感 SVG 行程總覽地圖 -->
-  <section id="map" class="card">
-    <div class="section-title">🗺️ 行程總覽地圖（手繪示意）</div>
-    <div class="map-wrap">
-      <svg viewBox="0 0 820 300" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="哥斯大黎加與佛羅里達行程手繪路線圖">
-        <rect x="0" y="0" width="820" height="300" rx="12" fill="none"/>
-        <!-- Costa Rica Zone -->
-        <rect x="18" y="20" width="370" height="260" rx="18" fill="rgba(27,107,80,0.08)" stroke="#1b6b50" stroke-width="1.5" stroke-dasharray="6 4"/>
-        <text x="34" y="46" font-size="14" font-weight="700" fill="#1b6b50">🇨🇷 哥斯大黎加段（CST / UTC-6）</text>
-        <!-- Flight Arc -->
-        <path d="M 105 90 Q 410 -10 530 220" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="6 5"/>
-        <text x="360" y="34" font-size="12" font-weight="700" fill="#0284c7">✈️ 12/29 B6 1158 LIR→FLL</text>
-        <!-- CR Routes -->
-        <path d="M 105 90 Q 150 130 185 165" fill="none" stroke="#e11d48" stroke-width="3.5" stroke-linecap="round"/>
-        <path d="M 185 165 Q 250 150 295 110" fill="none" stroke="#d97706" stroke-width="3.5" stroke-linecap="round"/>
-        <path d="M 295 110 Q 185 80 120 155" fill="none" stroke="#7c3aed" stroke-width="3.5" stroke-linecap="round"/>
-        <path d="M 120 155 L 105 90" fill="none" stroke="#0d9488" stroke-width="3" stroke-linecap="round"/>
-        <!-- CR Nodes -->
-        <circle cx="105" cy="90" r="8" fill="#0284c7" stroke="#fff" stroke-width="2"/>
-        <text x="58" y="80" font-size="12" font-weight="700" fill="currentColor">LIR 機場</text>
-        <circle cx="185" cy="165" r="9" fill="#e11d48" stroke="#fff" stroke-width="2"/>
-        <text x="148" y="192" font-size="12" font-weight="700" fill="currentColor">Monteverde</text>
-        <text x="142" y="208" font-size="10" fill="#5b6861">12/23–25 (2晚)</text>
-        <circle cx="295" cy="110" r="9" fill="#d97706" stroke="#fff" stroke-width="2"/>
-        <text x="260" y="96" font-size="12" font-weight="700" fill="currentColor">La Fortuna</text>
-        <text x="256" y="132" font-size="10" fill="#5b6861">12/25–27 (2晚)</text>
-        <circle cx="120" cy="155" r="9" fill="#7c3aed" stroke="#fff" stroke-width="2"/>
-        <text x="36" y="176" font-size="12" font-weight="700" fill="currentColor">Punta Cacique</text>
-        <text x="38" y="192" font-size="10" fill="#5b6861">12/27–29 (2晚)</text>
-
-        <!-- Florida Zone -->
-        <rect x="425" y="20" width="375" height="260" rx="18" fill="rgba(2,132,199,0.07)" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="6 4"/>
-        <text x="442" y="46" font-size="14" font-weight="700" fill="#0284c7">🇺🇸 佛羅里達段（EST / UTC-5）</text>
-        <!-- FL Routes -->
-        <path d="M 530 220 L 575 235" fill="none" stroke="#059669" stroke-width="3.5" stroke-linecap="round"/>
-        <path d="M 575 235 Q 610 180 650 130" fill="none" stroke="#ea580c" stroke-width="3.5" stroke-linecap="round"/>
-        <path d="M 650 130 L 690 85" fill="none" stroke="#2563eb" stroke-width="3.5" stroke-linecap="round"/>
-        <path d="M 690 85 Q 720 115 700 148" fill="none" stroke="#db2777" stroke-width="3.5" stroke-linecap="round"/>
-        <!-- FL Nodes -->
-        <circle cx="530" cy="220" r="9" fill="#059669" stroke="#fff" stroke-width="2"/>
-        <text x="446" y="224" font-size="12" font-weight="700" fill="currentColor">FLL / Miami</text>
-        <text x="446" y="240" font-size="10" fill="#5b6861">12/29–1/1 (3晚)</text>
-        <circle cx="575" cy="235" r="7" fill="#059669" stroke="#fff" stroke-width="2"/>
-        <text x="588" y="244" font-size="11" font-weight="700" fill="currentColor">Everglades / Homestead</text>
-        <circle cx="650" cy="130" r="9" fill="#ea580c" stroke="#fff" stroke-width="2"/>
-        <text x="665" y="133" font-size="12" font-weight="700" fill="currentColor">Lake Mary</text>
-        <text x="665" y="148" font-size="10" fill="#5b6861">1/1–1/2 (1晚)</text>
-        <circle cx="690" cy="85" r="8" fill="#2563eb" stroke="#fff" stroke-width="2"/>
-        <text x="598" y="82" font-size="12" font-weight="700" fill="currentColor">Blue Spring 賞海牛</text>
-        <circle cx="700" cy="148" r="8" fill="#db2777" stroke="#fff" stroke-width="2"/>
-        <text x="712" y="170" font-size="12" font-weight="700" fill="currentColor">MCO 機場</text>
-      </svg>
-    </div>
-    <div class="map-legend">
-      <span><span class="legend-dot" style="background:#e11d48"></span>D1–D2 Monteverde</span>
-      <span><span class="legend-dot" style="background:#d97706"></span>D3–D4 La Fortuna</span>
-      <span><span class="legend-dot" style="background:#7c3aed"></span>D5–D6 Punta Cacique</span>
-      <span><span class="legend-dot" style="background:#059669"></span>D7–D9 Miami / 大沼澤</span>
-      <span><span class="legend-dot" style="background:#ea580c"></span>D10 Lake Mary</span>
-      <span><span class="legend-dot" style="background:#2563eb"></span>D11 Blue Spring / MCO</span>
-    </div>
-  </section>
-
-  <!-- 核心預訂總覽 -->
-  <section id="bookings" class="card">
-    <div class="section-title">🎫 已確認核心預訂（隱私資訊已過濾）</div>
-    <div class="booking-grid">
-      <div class="b-item">
-        <span class="b-tag flight">航班 · 去程 12/23</span>
-        <div class="b-title">American Airlines AA 415</div>
-        <div class="b-detail">DFW 08:55 (CST) → LIR 13:00 (CST)<br>建議 06:00–07:30 抵達報到</div>
-      </div>
-      <div class="b-item">
-        <span class="b-tag flight">航班 · 中段 12/29</span>
-        <div class="b-title">JetBlue B6 1158</div>
-        <div class="b-detail">LIR 15:05 (CST) → FLL 19:08 (EST)<br>抵達後直接取租車開往邁阿密</div>
-      </div>
-      <div class="b-item">
-        <span class="b-tag flight">航班 · 回程 1/2</span>
-        <div class="b-title">Southwest WN 1359</div>
-        <div class="b-detail">MCO 19:25 (EST) → DAL 21:20 (CST)<br>建議 15:00 前還車報到</div>
-      </div>
-      <div class="b-item">
-        <span class="b-tag">住宿 · 12/23–12/25 (2晚)</span>
-        <div class="b-title"><a href="https://www.google.com/maps/search/?api=1&query=Hotel+con+Corazon+Monteverde" target="_blank">Hotel con Corazón Monteverde</a></div>
-        <div class="b-detail">Deluxe Triple Room with patio &amp; city view</div>
-      </div>
-      <div class="b-item">
-        <span class="b-tag">住宿 · 12/25–12/27 (2晚)</span>
-        <div class="b-title"><a href="https://www.google.com/maps/search/?api=1&query=Dream+House+La+Fortuna+Costa+Rica" target="_blank">Dream House La Fortuna</a></div>
-        <div class="b-detail">Airbnb 整套房源｜15:00 後 Check-in<br>La Fortuna, Provincia de Alajuela 21007</div>
-      </div>
-      <div class="b-item">
-        <span class="b-tag">住宿 · 12/27–12/29 (2晚)</span>
-        <div class="b-title"><a href="https://www.google.com/maps/search/?api=1&query=Waldorf+Astoria+Costa+Rica+Punta+Cacique" target="_blank">Waldorf Astoria Costa Rica Punta Cacique</a></div>
-        <div class="b-detail">Ocean View 1 King Room｜含早餐</div>
-      </div>
-      <div class="b-item">
-        <span class="b-tag">住宿 · 12/29–1/1 (3晚)</span>
-        <div class="b-title"><a href="https://www.google.com/maps/search/?api=1&query=5710+Waterford+District+Dr+Miami+FL" target="_blank">Hyatt House Miami Airport</a></div>
-        <div class="b-detail">5710 Waterford District Dr, Miami, FL</div>
-      </div>
-      <div class="b-item">
-        <span class="b-tag">住宿 · 1/1–1/2 (1晚)</span>
-        <div class="b-title"><a href="https://www.google.com/maps/search/?api=1&query=1255+S+International+Pkwy+Lake+Mary+FL+32746" target="_blank">Hyatt Place Lake Mary/Orlando-North</a></div>
-        <div class="b-detail">1255 S International Pkwy, Lake Mary, FL 32746</div>
-      </div>
-      <div class="b-item">
-        <span class="b-tag">票券 · 12/30</span>
-        <div class="b-title"><a href="https://www.google.com/maps/search/?api=1&query=40351+SW+192+Ave+Homestead+FL+33034" target="_blank">Everglades Alligator Farm</a></div>
-        <div class="b-detail">40351 SW 192 Ave, Homestead, FL 33034<br>📞 (305) 247-2628｜氣墊船＋門票 (3位)</div>
-      </div>
-      <div class="b-item">
-        <span class="b-tag">票券 · 12/31 16:00</span>
-        <div class="b-title"><a href="https://www.google.com/maps/search/?api=1&query=36000+SW+8th+St+Miami+FL" target="_blank">Shark Valley Tram Tour</a></div>
-        <div class="b-detail">36000 SW 8th St, Miami, FL<br>📞 (305) 221-8455｜建議 15:00 報到 (3位)</div>
-      </div>
-    </div>
-  </section>
 
   <!-- 逐日行程 -->
   <section id="itinerary">
@@ -554,10 +318,10 @@
         </div>
         <div class="mini-route">DFW 機場 → LIR 機場取車 → 山路自駕約 3 小時 → Hotel con Corazón Monteverde</div>
         <div class="timeline">
-          <div class="tl-row"><div class="tl-time">06:00–07:30<span class="tl-tz">CST</span></div><div class="tl-content"><span class="tl-place">前往 <a href="https://www.google.com/maps/search/?api=1&query=DFW+Airport" target="_blank">DFW 機場</a></span>：辦理國際線報到與安檢。</div></div>
+          <div class="tl-row"><div class="tl-time">06:00–07:30<span class="tl-tz">CST</span></div><div class="tl-content"><span class="tl-place">前往 <a href="https://www.google.com/maps/search/?api=1&query=DFW+Airport" target="_blank">DFW 機場</a></span>：辦理國際線報到與安檢。<div class="tl-gear">👕 <strong>建議穿著：</strong>舒適寬鬆長褲＋薄長袖／薄外套（機上冷氣涼，落地利比里亞偏熱、上山偏涼），隨身包放實體護照、駕照、輕便雨衣。</div></div></div>
           <div class="tl-row"><div class="tl-time">08:55–13:00<span class="tl-tz">CST</span></div><div class="tl-content"><span class="tl-place">American Airlines AA 415</span> <span class="pill-ok">已確認</span>：飛抵利比里亞國際機場（LIR）。</div></div>
           <div class="tl-row"><div class="tl-time">13:00–14:30<span class="tl-tz">CST</span></div><div class="tl-content"><span class="tl-place">通關與租車取車</span>：領取行李、辦理入境與租車手續。</div></div>
-          <div class="tl-row"><div class="tl-time">14:30–17:30<span class="tl-tz">CST</span></div><div class="tl-content"><span class="tl-place">自駕前往 Monteverde</span>：約 3 小時，末段為山路，12 月下旬約 17:25 日落，建議穩健行駛。</div></div>
+          <div class="tl-row"><div class="tl-time">14:30–17:30<span class="tl-tz">CST</span></div><div class="tl-content"><span class="tl-place">自駕前往 Monteverde</span>：約 3 小時，末段為山路，12 月下旬約 17:25 日落，建議穩健行駛。<div class="tl-gear">🎒 <strong>車上備妥：</strong>墨鏡、防曬袖套（西曬）、水與薄外套（進山區氣溫會下降）。</div></div></div>
           <div class="tl-row"><div class="tl-time">17:30–21:00<span class="tl-tz">CST</span></div><div class="tl-content"><span class="tl-place"><a href="https://www.google.com/maps/search/?api=1&query=Hotel+con+Corazon+Monteverde" target="_blank">Hotel con Corazón Monteverde</a></span>：入住第 1 晚、晚餐與早點休息。</div></div>
         </div>
       </div>
@@ -580,10 +344,10 @@
         </div>
         <div class="mini-route">飯店 → Reserva Curi Cancha → 回飯店午休 → Finca Modelo Ecológica → 回飯店</div>
         <div class="timeline">
-          <div class="tl-row"><div class="tl-time">05:45–06:15<span class="tl-tz">CST</span></div><div class="tl-content">起床整裝：穿包頭登山鞋、長褲、防水外套；帶水、防蚊液、防曬與護照影本／駕照。</div></div>
-          <div class="tl-row"><div class="tl-time">06:30–11:00<span class="tl-tz">CST</span></div><div class="tl-content"><span class="tl-place"><a href="https://www.google.com/maps/search/?api=1&query=Reserva+Curi+Cancha+Monteverde" target="_blank">Reserva Curi Cancha</a></span> <span class="pill-ok">已預約</span><div class="tl-note">Birdwatching Tour 早鳥賞鳥導覽（4.5 小時，不含接送），簽署文件需附照片證件。必看：鳳尾綠咬鵑、蜂鳥與雲霧森林鳥類。</div></div></div>
+          <div class="tl-row"><div class="tl-time">05:45–06:15<span class="tl-tz">CST</span></div><div class="tl-content">起床整裝，準備出發前往保護區。</div></div>
+          <div class="tl-row"><div class="tl-time">06:30–11:00<span class="tl-tz">CST</span></div><div class="tl-content"><span class="tl-place"><a href="https://www.google.com/maps/search/?api=1&query=Reserva+Curi+Cancha+Monteverde" target="_blank">Reserva Curi Cancha</a></span> <span class="pill-ok">已預約</span><div class="tl-note">Birdwatching Tour 早鳥賞鳥導覽（4.5 小時，不含接送），簽署文件需附照片證件。必看：鳳尾綠咬鵑、蜂鳥與雲霧森林鳥類。</div><div class="tl-gear">👕 <strong>穿著與裝備：</strong><strong>Merrell 登山鞋</strong>＋長褲＋低調大地色/深色排汗衣＋防水外套；必帶<strong>望遠鏡</strong>、雨衣/雨傘、手機防水袋、防蚊液、水、護照影本／駕照。</div></div></div>
           <div class="tl-row"><div class="tl-time">11:00–16:30<span class="tl-tz">CST</span></div><div class="tl-content">回飯店休息、市區早午餐、咖啡休憩保留體力。</div></div>
-          <div class="tl-row"><div class="tl-time">16:50–20:00<span class="tl-tz">CST</span></div><div class="tl-content"><span class="tl-place"><a href="https://www.google.com/maps/search/?api=1&query=Finca+Modelo+Ecologica+Monteverde" target="_blank">Finca Modelo Ecológica</a></span> <span class="pill-ok">已確認</span><div class="tl-note">Climbing &amp; Night Walk（2 位成人，免費停車，提前 5–10 分鐘報到）。穿 Merrell 登山靴＋過踝襪、帶防蚊液。</div></div></div>
+          <div class="tl-row"><div class="tl-time">16:50–20:00<span class="tl-tz">CST</span></div><div class="tl-content"><span class="tl-place"><a href="https://www.google.com/maps/search/?api=1&query=Finca+Modelo+Ecologica+Monteverde" target="_blank">Finca Modelo Ecológica</a></span> <span class="pill-ok">已確認</span><div class="tl-note">Climbing &amp; Night Walk（2 位成人，免費停車，提前 5–10 分鐘報到）。</div><div class="tl-gear">👕 <strong>穿著與裝備：</strong><strong>Merrell 登山靴</strong>＋過踝襪＋防滑耐磨長褲（方便攀樹安全帶穿戴）＋薄長袖外套（入夜微涼防蚊）；帶防蚊液、雨衣。</div></div></div>
           <div class="tl-row"><div class="tl-time">20:00–21:30<span class="tl-tz">CST</span></div><div class="tl-content">返回 Hotel con Corazón Monteverde 晚餐與休息。</div></div>
         </div>
       </div>
@@ -608,9 +372,9 @@
         <div class="timeline">
           <div class="tl-row"><div class="tl-time">08:30–12:30<span class="tl-tz">CST</span></div><div class="tl-content">退房並沿湖畔自駕前往 La Fortuna（約 3–3.5 小時）。請走主幹道 Route 606/145/142，避免 Waze 偏僻近路。</div></div>
           <div class="tl-row"><div class="tl-time">13:00–14:30<span class="tl-tz">CST</span></div><div class="tl-content"><span class="tl-place">與好友費蛇午餐</span> <span class="pill-ok">已更新日曆</span>（La Fortuna）。</div></div>
-          <div class="tl-row"><div class="tl-time">15:00–15:30<span class="tl-tz">CST</span></div><div class="tl-content"><span class="tl-place"><a href="https://www.google.com/maps/search/?api=1&query=Dream+House+La+Fortuna+Costa+Rica" target="_blank">Dream House La Fortuna</a></span>：Check-in、鎖護照正本，僅帶泳衣、毛巾與 20L Dry Bag。</div></div>
-          <div class="tl-row"><div class="tl-time">15:30–18:30<span class="tl-tz">CST</span></div><div class="tl-content"><span class="tl-place"><a href="https://www.google.com/maps/search/?api=1&query=Baldi+Hot+Springs+La+Fortuna" target="_blank">Baldi Hot Springs</a> 或 El Choyin</span> <span class="pill-warn">聖誕節請先確認營業</span><div class="tl-note">選 Baldi 可淋浴更衣直奔餐廳；選免費野溪 El Choyin 無淋浴且天黑無路燈，車內切勿留物品。</div></div></div>
-          <div class="tl-row"><div class="tl-time">19:00–21:00<span class="tl-tz">CST</span></div><div class="tl-content"><span class="tl-place"><a href="https://www.google.com/maps/search/?api=1&query=Selva+Rustica+by+Perla+La+Fortuna" target="_blank">Selva Rústica by Perla</a></span> <span class="pill-ok">已訂位 3 位</span><div class="tl-note">聖誕晚餐（最晚保留 15 分鐘）。餐後回民宿休息。</div></div></div>
+          <div class="tl-row"><div class="tl-time">15:00–15:30<span class="tl-tz">CST</span></div><div class="tl-content"><span class="tl-place"><a href="https://www.google.com/maps/search/?api=1&query=Dream+House+La+Fortuna+Costa+Rica" target="_blank">Dream House La Fortuna</a></span>：Check-in、鎖護照正本。</div></div>
+          <div class="tl-row"><div class="tl-time">15:30–18:30<span class="tl-tz">CST</span></div><div class="tl-content"><span class="tl-place"><a href="https://www.google.com/maps/search/?api=1&query=Baldi+Hot+Springs+La+Fortuna" target="_blank">Baldi Hot Springs</a> 或 El Choyin</span> <span class="pill-warn">聖誕節請先確認營業</span><div class="tl-note">選 Baldi 可淋浴更衣直奔餐廳；選免費野溪 El Choyin 無淋浴且天黑無路燈，車內切勿留物品。</div><div class="tl-gear">👕 <strong>穿著與裝備：</strong><strong>泳衣</strong>、<strong>KEEN 護趾水鞋</strong>、<strong>20L Dry Bag</strong>（裝換洗衣物與毛巾）、手機防水袋、防蚊液；<strong>建議改戴隱形眼鏡</strong>避免起霧或水花潑濺。</div></div></div>
+          <div class="tl-row"><div class="tl-time">19:00–21:00<span class="tl-tz">CST</span></div><div class="tl-content"><span class="tl-place"><a href="https://www.google.com/maps/search/?api=1&query=Selva+Rustica+by+Perla+La+Fortuna" target="_blank">Selva Rústica by Perla</a></span> <span class="pill-ok">已訂位 3 位</span><div class="tl-note">聖誕晚餐（最晚保留 15 分鐘）。餐後回民宿休息。</div><div class="tl-gear">👕 <strong>建議穿著：</strong>Smart Casual 輕便整潔服裝（可自備於 Dry Bag 內，泡完溫泉直接換裝）。</div></div></div>
         </div>
       </div>
     </details>
@@ -632,9 +396,9 @@
         </div>
         <div class="mini-route">Mirador El Silencio → 午餐 → North Fields → Bogarin Trail → Restaurante Travesía</div>
         <div class="timeline">
-          <div class="tl-row"><div class="tl-time">08:00–10:30<span class="tl-tz">CST</span></div><div class="tl-content"><span class="tl-place"><a href="https://www.google.com/maps/search/?api=1&query=Mirador+El+Silencio+La+Fortuna" target="_blank">Mirador El Silencio</a></span>：火山腳下觀景步道，穿 Merrell 登山靴。必看：阿雷納爾火山近景與熱帶林道。</div></div>
-          <div class="tl-row"><div class="tl-time">13:00–15:30<span class="tl-tz">CST</span></div><div class="tl-content"><span class="tl-place"><a href="https://www.google.com/maps/search/?api=1&query=North+Fields+Coffee+and+Chocolate+Tour" target="_blank">North Fields Coffee &amp; Chocolate Tour</a></span> <span class="pill-ok">已預約</span>：咖啡、可可與甘蔗莊園體驗。</div></div>
-          <div class="tl-row"><div class="tl-time">15:30–17:30<span class="tl-tz">CST</span></div><div class="tl-content"><span class="tl-place"><a href="https://www.google.com/maps/search/?api=1&query=Bogarin+Trail+La+Fortuna" target="_blank">Bogarin Trail</a></span>：尋找野生三趾／二趾樹懶與大嘴鳥，留意 17:25 日落。</div></div>
+          <div class="tl-row"><div class="tl-time">08:00–10:30<span class="tl-tz">CST</span></div><div class="tl-content"><span class="tl-place"><a href="https://www.google.com/maps/search/?api=1&query=Mirador+El+Silencio+La+Fortuna" target="_blank">Mirador El Silencio</a></span>：火山腳下觀景步道，必看阿雷納爾火山近景與熱帶林道。<div class="tl-gear">👕 <strong>穿著與裝備：</strong><strong>Merrell 登山鞋</strong>＋透氣排汗衣褲＋<strong>防曬袖套</strong>；必帶<strong>望遠鏡</strong>、雨衣/雨傘、防蚊液、水。</div></div></div>
+          <div class="tl-row"><div class="tl-time">13:00–15:30<span class="tl-tz">CST</span></div><div class="tl-content"><span class="tl-place"><a href="https://www.google.com/maps/search/?api=1&query=North+Fields+Coffee+and+Chocolate+Tour" target="_blank">North Fields Coffee &amp; Chocolate Tour</a></span> <span class="pill-ok">已預約</span>：咖啡、可可與甘蔗莊園體驗。<div class="tl-gear">👕 <strong>穿著與裝備：</strong>輕便好走鞋款、短袖或薄長袖、防蚊液與防曬。</div></div></div>
+          <div class="tl-row"><div class="tl-time">15:30–17:30<span class="tl-tz">CST</span></div><div class="tl-content"><span class="tl-place"><a href="https://www.google.com/maps/search/?api=1&query=Bogarin+Trail+La+Fortuna" target="_blank">Bogarin Trail</a></span>：尋找野生三趾／二趾樹懶與大嘴鳥，留意 17:25 日落。<div class="tl-gear">👕 <strong>穿著與裝備：</strong>必帶<strong>望遠鏡</strong>（樹懶通常在高樹冠層）、防蚊液、雨傘／輕便雨衣。</div></div></div>
           <div class="tl-row"><div class="tl-time">19:00–21:00<span class="tl-tz">CST</span></div><div class="tl-content"><span class="tl-place"><a href="https://www.google.com/maps/search/?api=1&query=Restaurante+Travesia+La+Fortuna" target="_blank">Restaurante Travesía</a></span> <span class="pill-ok">已訂位 3 位</span><div class="tl-note">最晚保留 10 分鐘。必點當地碳烤風味與特色主菜。</div></div></div>
         </div>
       </div>
@@ -657,8 +421,8 @@
         </div>
         <div class="mini-route">La Fortuna 探險活動 → 沖洗換裝 → 16:00 自駕前往 Punta Cacique (約 3 小時)</div>
         <div class="timeline">
-          <div class="tl-row"><div class="tl-time">06:50<span class="tl-tz">CST</span></div><div class="tl-content"><span class="tl-place">Maquique Adventure 接送</span>：我本人於民宿門口上車（穿泳衣、快乾衣、KEEN 護趾涼鞋）。</div></div>
-          <div class="tl-row"><div class="tl-time">07:00–14:30<span class="tl-tz">CST</span></div><div class="tl-content"><span class="tl-place">分流探險活動</span> <span class="pill-ok">已確認</span><div class="tl-note">• 我本人：Combo（溪降＋泛舟）<br>• 老公：Balsa River Class II &amp; III 泛舟（10:00–14:30）</div></div></div>
+          <div class="tl-row"><div class="tl-time">06:50<span class="tl-tz">CST</span></div><div class="tl-content"><span class="tl-place">Maquique Adventure 接送</span>：我本人於民宿門口上車。</div></div>
+          <div class="tl-row"><div class="tl-time">07:00–14:30<span class="tl-tz">CST</span></div><div class="tl-content"><span class="tl-place">分流探險活動</span> <span class="pill-ok">已確認</span><div class="tl-note">• 我本人：Combo（溪降＋泛舟）<br>• 老公：Balsa River Class II &amp; III 泛舟（10:00–14:30）</div><div class="tl-gear">👕 <strong>穿著與裝備：</strong><strong>泳衣穿在內</strong>＋快乾排汗衣褲＋<strong>KEEN 護趾水鞋</strong>（溪降必備防滑包趾）；<strong>強烈建議配戴隱形眼鏡</strong>（瀑布與急流水花極大，不戴眼鏡最安全）。另用 <strong>20L Dry Bag</strong> 裝一套乾衣服、毛巾、手機防水袋與防曬。</div></div></div>
           <div class="tl-row"><div class="tl-time">16:00–19:00<span class="tl-tz">CST</span></div><div class="tl-content">自駕前往 Guanacaste / Punta Cacique，趁天黑前開完湖畔彎道，留意疲勞駕駛。</div></div>
           <div class="tl-row"><div class="tl-time">19:00–21:00<span class="tl-tz">CST</span></div><div class="tl-content"><span class="tl-place"><a href="https://www.google.com/maps/search/?api=1&query=Waldorf+Astoria+Costa+Rica+Punta+Cacique" target="_blank">Waldorf Astoria Costa Rica Punta Cacique</a></span>：入住海景房第 1 晚、晚餐與休息。</div></div>
         </div>
@@ -678,7 +442,7 @@
       <div class="day-body">
         <div class="timeline">
           <div class="tl-row"><div class="tl-time">08:00–10:00<span class="tl-tz">CST</span></div><div class="tl-content">享用飯店早餐（住宿已含早餐）。</div></div>
-          <div class="tl-row"><div class="tl-time">10:00–17:00<span class="tl-tz">CST</span></div><div class="tl-content">享受度假村設施、海景放空與整理行李。</div></div>
+          <div class="tl-row"><div class="tl-time">10:00–17:00<span class="tl-tz">CST</span></div><div class="tl-content">享受度假村設施、海景放空與整理行李。<div class="tl-gear">👕 <strong>建議穿著：</strong>度假風洋裝／襯衫、泳衣、太陽眼鏡、遮陽帽、防曬；海邊戲水備手機防水袋。</div></div></div>
           <div class="tl-row"><div class="tl-time">17:00–21:00<span class="tl-tz">CST</span></div><div class="tl-content">晚餐與早點休息，準備隔天前往利比里亞機場（LIR）。</div></div>
         </div>
       </div>
@@ -701,7 +465,7 @@
         </div>
         <div class="mini-route">華爾道夫 → LIR 還車 → 飛抵 FLL → 取車（開通 SunPass）→ Hyatt House Miami Airport</div>
         <div class="timeline">
-          <div class="tl-row"><div class="tl-time">11:30–13:00<span class="tl-tz">CST</span></div><div class="tl-content">前往 <a href="https://www.google.com/maps/search/?api=1&query=Daniel+Oduber+Quiros+International+Airport" target="_blank">LIR 機場</a>還車、報到與安檢。</div></div>
+          <div class="tl-row"><div class="tl-time">11:30–13:00<span class="tl-tz">CST</span></div><div class="tl-content">前往 <a href="https://www.google.com/maps/search/?api=1&query=Daniel+Oduber+Quiros+International+Airport" target="_blank">LIR 機場</a>還車、報到與安檢。<div class="tl-gear">👕 <strong>搭機穿著：</strong>舒適長褲＋薄外套（晚間抵達 FLL 約 18–22°C 舒適微涼）。</div></div></div>
           <div class="tl-row"><div class="tl-time">15:05–19:08<span class="tl-tz">CST → EST</span></div><div class="tl-content"><span class="tl-place">JetBlue B6 1158</span> <span class="pill-ok">已確認</span>：抵達 FLL 當地時間 19:08（快 1 小時）。</div></div>
           <div class="tl-row"><div class="tl-time">19:10–20:15<span class="tl-tz">EST</span></div><div class="tl-content">FLL 取租車（務必確認已開通 SunPass），開往邁阿密機場飯店。</div></div>
           <div class="tl-row"><div class="tl-time">20:15–22:30<span class="tl-tz">EST</span></div><div class="tl-content">入住 Hyatt House Miami Airport；晚餐可選 Miranda Cuisine &amp; Bar 或 Casa Juan。</div></div>
@@ -726,9 +490,9 @@
         </div>
         <div class="mini-route">飯店 → Royal Palm / Anhinga Trail → Robert Is Here → 鱷魚農場 → Biscayne NP Visitor Center → Mario's 晚餐 → 回飯店</div>
         <div class="timeline">
-          <div class="tl-row"><div class="tl-time">09:20–11:30<span class="tl-tz">EST</span></div><div class="tl-content"><span class="tl-place"><a href="https://www.google.com/maps/search/?api=1&query=Royal+Palm+Visitor+Center+Everglades" target="_blank">Royal Palm &amp; Anhinga Trail</a></span><div class="tl-note">10:00 開門（出示國家公園年票）。0.8 英里平坦木棧道，短吻鱷與水鳥近距離必看！</div></div></div>
+          <div class="tl-row"><div class="tl-time">09:20–11:30<span class="tl-tz">EST</span></div><div class="tl-content"><span class="tl-place"><a href="https://www.google.com/maps/search/?api=1&query=Royal+Palm+Visitor+Center+Everglades" target="_blank">Royal Palm &amp; Anhinga Trail</a></span><div class="tl-note">10:00 開門（出示國家公園年票）。0.8 英里平坦木棧道，短吻鱷與水鳥近距離必看！</div><div class="tl-gear">👕 <strong>穿著與裝備：</strong><strong>防曬袖套</strong>、遮陽帽、墨鏡、好走鞋款（步道路平）；必帶<strong>望遠鏡</strong>、國家公園年票、防蚊液與水。</div></div></div>
           <div class="tl-row"><div class="tl-time">11:30–13:15<span class="tl-tz">EST</span></div><div class="tl-content">午餐休息站：推薦 <a href="https://www.google.com/maps/search/?api=1&query=Robert+Is+Here+Homestead" target="_blank">Robert Is Here</a> 熱帶水果奶昔或 Homestead 市區。</div></div>
-          <div class="tl-row"><div class="tl-time">13:15–16:00<span class="tl-tz">EST</span></div><div class="tl-content"><span class="tl-place"><a href="https://www.google.com/maps/search/?api=1&query=Everglades+Alligator+Farm" target="_blank">Everglades Alligator Farm</a></span> <span class="pill-ok">已購票</span><div class="tl-note">營業 09:00–17:30，建議串聯 14:00 餵食秀與 15:00 互動秀，氣墊船記得穿防潑水外套。</div></div></div>
+          <div class="tl-row"><div class="tl-time">13:15–16:00<span class="tl-tz">EST</span></div><div class="tl-content"><span class="tl-place"><a href="https://www.google.com/maps/search/?api=1&query=Everglades+Alligator+Farm" target="_blank">Everglades Alligator Farm</a></span> <span class="pill-ok">已購票</span><div class="tl-note">營業 09:00–17:30，建議串聯 14:00 餵食秀與 15:00 互動秀。</div><div class="tl-gear">👕 <strong>穿著與裝備：</strong>氣墊船風大且偶有水花，建議穿<strong>防風防水薄外套</strong>、帽子抓緊（易被吹飛）、手機防水袋、耳塞（現場通常會發，自備更舒適）。</div></div></div>
           <div class="tl-row"><div class="tl-time">16:00–17:00<span class="tl-tz">EST</span></div><div class="tl-content"><span class="tl-place"><a href="https://www.google.com/maps/search/?api=1&query=Dante+Fascell+Visitor+Center" target="_blank">Biscayne NP Visitor Center</a></span>（Dante Fascell 遊客中心）<div class="tl-note">免門票、營業至 17:00，順遊看看紅樹林海灣步道、遊客中心展覽與碼頭風景。</div></div></div>
           <div class="tl-row"><div class="tl-time">18:30–20:00<span class="tl-tz">EST</span></div><div class="tl-content"><span class="tl-place"><a href="https://www.google.com/maps/search/?api=1&query=Mario's+Cuban+Kitchen+Bar+Homestead" target="_blank">Mario's Cuban Kitchen + Bar</a></span> <span class="pill-ok">已訂位 3 位</span><div class="tl-note">餐後走 Florida's Turnpike 返回飯店（約 40–50 分鐘）。</div></div></div>
         </div>
@@ -752,9 +516,9 @@
         </div>
         <div class="mini-route">飯店 → Design District (COTE) → US-41 西行 → Shark Valley → 跨年晚餐 → 回飯店</div>
         <div class="timeline">
-          <div class="tl-row"><div class="tl-time">12:00–13:30<span class="tl-tz">EST</span></div><div class="tl-content"><span class="tl-place"><a href="https://www.google.com/maps/search/?api=1&query=COTE+Miami" target="_blank">COTE Miami</a></span> <span class="pill-ok">已訂位 3 位</span> <span class="pill-warn">務必 13:30 前結束</span><div class="tl-note">停 Museum Garage / Palm Court Garage，一入座請餐廳加快出餐節奏。</div></div></div>
+          <div class="tl-row"><div class="tl-time">12:00–13:30<span class="tl-tz">EST</span></div><div class="tl-content"><span class="tl-place"><a href="https://www.google.com/maps/search/?api=1&query=COTE+Miami" target="_blank">COTE Miami</a></span> <span class="pill-ok">已訂位 3 位</span> <span class="pill-warn">務必 13:30 前結束</span><div class="tl-note">停 Museum Garage / Palm Court Garage，一入座請餐廳加快出餐節奏。</div><div class="tl-gear">👕 <strong>建議穿著：</strong>Smart Casual 都會質感穿搭（適合米其林韓式燒肉餐廳）。</div></div></div>
           <div class="tl-row"><div class="tl-time">14:30–15:00<span class="tl-tz">EST</span></div><div class="tl-content">抵達 <a href="https://www.google.com/maps/search/?api=1&query=Shark+Valley+Visitor+Center" target="_blank">Shark Valley Visitor Center</a> 報到領票（出示國家公園年票）。</div></div>
-          <div class="tl-row"><div class="tl-time">16:00–18:00<span class="tl-tz">EST</span></div><div class="tl-content"><span class="tl-place">Shark Valley Tram Tour</span> <span class="pill-ok">已購票 3 張</span>：15 英里環狀路線＋觀景塔（約 17:35 日落）。</div></div>
+          <div class="tl-row"><div class="tl-time">16:00–18:00<span class="tl-tz">EST</span></div><div class="tl-content"><span class="tl-place">Shark Valley Tram Tour</span> <span class="pill-ok">已購票 3 張</span>：15 英里環狀路線＋觀景塔（約 17:35 日落）。<div class="tl-gear">👕 <strong>車上換裝／攜帶：</strong>日落後開放式電車體感較涼，務必帶<strong>保暖薄外套／風衣</strong>、防蚊液與<strong>望遠鏡</strong>（觀景塔遠眺短吻鱷與鳥群）。</div></div></div>
           <div class="tl-row"><div class="tl-time">18:45–21:45<span class="tl-tz">EST</span></div><div class="tl-content"><span class="tl-place">跨年夜晚餐（避開 Downtown / South Beach）</span> <span class="pill-warn">待訂位</span><div class="tl-note">推薦 Bulla Gastrobar / Zucca / Beauty &amp; The Butcher 或機場周邊，餐後回飯店吃 12 顆無籽葡萄倒數！</div></div></div>
         </div>
       </div>
@@ -777,7 +541,7 @@
         </div>
         <div class="mini-route">I-95 一路北上（總車程約 3.5–4 小時）→ 午餐 CVI.CHE 105 → Lake Mary 入住</div>
         <div class="timeline">
-          <div class="tl-row"><div class="tl-time">10:00–12:00<span class="tl-tz">EST</span></div><div class="tl-content">退房並沿 I-95 往北行駛。</div></div>
+          <div class="tl-row"><div class="tl-time">10:00–12:00<span class="tl-tz">EST</span></div><div class="tl-content">退房並沿 I-95 往北行駛。<div class="tl-gear">👕 <strong>建議穿著：</strong>舒適耐坐長途自駕裝扮＋墨鏡＋防曬袖套（北上中佛州氣溫略降，備薄外套）。</div></div></div>
           <div class="tl-row"><div class="tl-time">12:00–13:30<span class="tl-tz">EST</span></div><div class="tl-content">午餐提案：<a href="https://www.google.com/maps/search/?api=1&query=CVI.CHE+105+Aventura" target="_blank">CVI.CHE 105</a>（Aventura 或 Boca Raton 店）<span class="pill-warn">元旦先確認營業</span>。</div></div>
           <div class="tl-row"><div class="tl-time">13:30–16:30<span class="tl-tz">EST</span></div><div class="tl-content">續行北上，沿途可選停 Riverbend Park、Jonathan Dickinson 或 Merritt Island。</div></div>
           <div class="tl-row"><div class="tl-time">16:30–21:30<span class="tl-tz">EST</span></div><div class="tl-content">入住 Hyatt Place Lake Mary/Orlando-North；晚餐可選 F&amp;D Kitchen、Cork &amp; Olive 或 Hollerbach's（需先確認元旦營業）。</div></div>
@@ -803,7 +567,7 @@
         <div class="mini-route">Lake Mary → Blue Spring 排隊 → 午餐 → MCO 加油還車 → 飛回 DAL</div>
         <div class="timeline">
           <div class="tl-row"><div class="tl-time">07:30–08:00<span class="tl-tz">EST</span></div><div class="tl-content"><span class="tl-place"><a href="https://www.google.com/maps/search/?api=1&query=Blue+Spring+State+Park+Orange+City+FL" target="_blank">Blue Spring State Park</a></span> <span class="pill-warn">必提早排隊</span><div class="tl-note">08:00 開園，冬季極易爆滿封園。州立公園不適用聯邦國家公園年票，需另付門票。</div></div></div>
-          <div class="tl-row"><div class="tl-time">08:00–12:00<span class="tl-tz">EST</span></div><div class="tl-content">木棧道賞海牛與園區散步（木棧道區禁泳）。</div></div>
+          <div class="tl-row"><div class="tl-time">08:00–12:00<span class="tl-tz">EST</span></div><div class="tl-content">木棧道賞海牛與園區散步（木棧道區禁泳）。<div class="tl-gear">👕 <strong>穿著與裝備：</strong>中佛州 1 月清晨偏涼（約 10–16°C），建議<strong>洋蔥式穿搭</strong>（保暖外套＋長褲）與舒適步行鞋；帶<strong>望遠鏡</strong>、墨鏡（減少水面反光，更清楚看到海牛）。</div></div></div>
           <div class="tl-row"><div class="tl-time">13:30–17:30<span class="tl-tz">EST</span></div><div class="tl-content">開車前往 <a href="https://www.google.com/maps/search/?api=1&query=Orlando+International+Airport" target="_blank">MCO 機場</a>加油還車、報到與安檢。</div></div>
           <div class="tl-row"><div class="tl-time">19:25–21:20<span class="tl-tz">EST → CST</span></div><div class="tl-content"><span class="tl-place">Southwest WN 1359</span> <span class="pill-ok">已確認</span>：返抵 Dallas Love Field（DAL）。</div></div>
         </div>
@@ -844,50 +608,6 @@
       btn.textContent = route.classList.contains('show') ? '🗺️ 收合當日路線' : '🗺️ 展開當日路線';
     }
   }
-
-  // 關鍵行程節點（使用明確 ISO 偏移時區：CST = -06:00, EST = -05:00）
-  const events = [
-    { name: "AA 415 達拉斯出發前往哥斯大黎加", time: "2026-12-23T08:55:00-06:00", label: "2026/12/23 08:55 CST (DFW)" },
-    { name: "Reserva Curi Cancha 早鳥賞鳥", time: "2026-12-24T06:30:00-06:00", label: "2026/12/24 06:30 CST (Monteverde)" },
-    { name: "Finca Modelo Ecológica 攀樹夜遊", time: "2026-12-24T17:00:00-06:00", label: "2026/12/24 17:00 CST (Monteverde)" },
-    { name: "Selva Rústica by Perla 聖誕晚餐", time: "2026-12-25T19:00:00-06:00", label: "2026/12/25 19:00 CST (La Fortuna)" },
-    { name: "North Fields 咖啡可可莊園導覽", time: "2026-12-26T13:00:00-06:00", label: "2026/12/26 13:00 CST (La Fortuna)" },
-    { name: "Restaurante Travesía 晚餐", time: "2026-12-26T19:00:00-06:00", label: "2026/12/26 19:00 CST (La Fortuna)" },
-    { name: "Maquique Adventure 探險接送", time: "2026-12-27T06:50:00-06:00", label: "2026/12/27 06:50 CST (La Fortuna)" },
-    { name: "B6 1158 飛往佛羅里達 FLL", time: "2026-12-29T15:05:00-06:00", label: "2026/12/29 15:05 CST (LIR)" },
-    { name: "Biscayne NP 遊客中心", time: "2026-12-30T16:00:00-05:00", label: "2026/12/30 16:00 EST (Homestead)" },
-    { name: "Mario's Cuban Kitchen + Bar 晚餐", time: "2026-12-30T18:30:00-05:00", label: "2026/12/30 18:30 EST (Homestead)" },
-    { name: "COTE Miami 跨年午餐", time: "2026-12-31T12:00:00-05:00", label: "2026/12/31 12:00 EST (Miami)" },
-    { name: "Shark Valley 電車導覽", time: "2026-12-31T16:00:00-05:00", label: "2026/12/31 16:00 EST (Miami)" },
-    { name: "Blue Spring State Park 開園賞海牛", time: "2027-01-02T08:00:00-05:00", label: "2027/01/02 08:00 EST (Orange City)" },
-    { name: "WN 1359 奧蘭多返程達拉斯", time: "2027-01-02T19:25:00-05:00", label: "2027/01/02 19:25 EST (MCO)" }
-  ];
-
-  function updateCountdown() {
-    const now = Date.now();
-    let next = events.find(e => new Date(e.time).getTime() > now);
-    const nameEl = document.getElementById('focusEventName');
-    const timeEl = document.getElementById('focusEventTime');
-    if (!next) {
-      nameEl.textContent = "🎉 旅程圓滿結束！";
-      timeEl.textContent = "歡迎平安回家，期待下一趟冒險。";
-      ['cdDays','cdHours','cdMins','cdSecs'].forEach(id => document.getElementById(id).textContent = '00');
-      return;
-    }
-    const diff = new Date(next.time).getTime() - now;
-    const days = Math.floor(diff / 86400000);
-    const hours = Math.floor((diff % 86400000) / 3600000);
-    const mins = Math.floor((diff % 3600000) / 60000);
-    const secs = Math.floor((diff % 60000) / 1000);
-    nameEl.textContent = next.name;
-    timeEl.textContent = "表定時間：" + next.label;
-    document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
-    document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
-    document.getElementById('cdMins').textContent = String(mins).padStart(2, '0');
-    document.getElementById('cdSecs').textContent = String(secs).padStart(2, '0');
-  }
-  updateCountdown();
-  setInterval(updateCountdown, 1000);
 </script>
 </body>
 </html>
