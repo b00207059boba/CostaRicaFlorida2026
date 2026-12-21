@@ -4,7 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <title>最強聖誕跨年冒險 | Pura Vida! 樹懶、火山、海牛與鱷魚的奇幻漂流記 2026–2027</title>
+<!-- 可愛圓體字型（有網路時自動載入；離線時優雅退回系統圓體） -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
+  @font-face {
+    font-family: 'jf-openhuninn';
+    src: url('https://cdn.jsdelivr.net/gh/justfont/open-huninn-font@master/font/jf-openhuninn-2.0.ttf') format('truetype');
+    font-display: swap;
+  }
   :root {
     --bg: #fdfaf3;
     --dot: #ece5d5;
@@ -27,19 +36,22 @@
     --border: #e6dfd0;
     --shadow: 0 6px 20px rgba(108, 92, 74, 0.08);
     --radius: 22px;
+    --font-cute: 'Fredoka', 'jf-openhuninn', 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', 'Rounded Mplus 1c', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', -apple-system, sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body {
-    font-family: "PingFang TC", "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", "Noto Sans TC", "Microsoft JhengHei", -apple-system, sans-serif;
+    font-family: var(--font-cute);
     background-color: var(--bg);
     background-image: radial-gradient(var(--dot) 1.5px, transparent 1.5px);
     background-size: 24px 24px;
     color: var(--text);
-    line-height: 1.65;
+    line-height: 1.7;
+    letter-spacing: 0.02em;
     padding-bottom: 72px;
   }
-  a { color: var(--mint-dark); text-decoration: none; font-weight: 600; }
+  button, input { font-family: inherit; }
+  a { color: var(--mint-dark); text-decoration: none; font-weight: 700; }
   a:hover { text-decoration: underline wavy var(--mint); }
   .container { max-width: 920px; margin: 0 auto; padding: 0 16px; }
 
@@ -61,23 +73,25 @@
     background: #ffffff;
     color: var(--peach-dark);
     border: 2px solid var(--peach);
-    padding: 5px 14px;
+    padding: 6px 16px;
     border-radius: 999px;
-    font-size: 0.85rem;
-    font-weight: 800;
-    letter-spacing: 0.4px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
     margin-bottom: 12px;
     box-shadow: 0 2px 0 var(--peach);
   }
   header.hero h1 {
     font-size: clamp(1.65rem, 4.6vw, 2.35rem);
-    line-height: 1.3;
+    line-height: 1.35;
     margin-bottom: 10px;
     font-weight: 900;
+    letter-spacing: 0.03em;
     color: #2f483e;
+    text-shadow: 0 2px 0 rgba(255, 255, 255, 0.75);
   }
   header.hero p.subtitle {
-    font-size: 0.98rem;
+    font-size: 1rem;
     color: #5c5349;
     max-width: 680px;
     margin-bottom: 18px;
@@ -100,8 +114,8 @@
     flex-direction: column;
     align-items: center;
     gap: 4px;
-    font-size: 0.75rem;
-    font-weight: 800;
+    font-size: 0.78rem;
+    font-weight: 700;
     color: #5f6f67;
     flex: 1 1 82px;
   }
@@ -128,8 +142,8 @@
     border: 2px solid var(--border);
     padding: 7px 16px;
     border-radius: 999px;
-    font-size: 0.88rem;
-    font-weight: 800;
+    font-size: 0.9rem;
+    font-weight: 700;
     box-shadow: 0 3px 0 var(--border);
     transition: all 0.15s;
   }
@@ -154,10 +168,10 @@
     border: 2px solid var(--border);
     border-radius: 18px;
     padding: 12px 15px;
-    font-size: 0.86rem;
+    font-size: 0.88rem;
     box-shadow: var(--shadow);
   }
-  .sticker strong { display: block; font-size: 0.92rem; margin-bottom: 2px; }
+  .sticker strong { display: block; font-size: 0.94rem; margin-bottom: 2px; }
   .sticker.s-cr { background: var(--mint-soft); border-color: #b7e2cf; }
   .sticker.s-fl { background: var(--sky-soft); border-color: #bddfee; }
   .sticker.s-tip { background: var(--butter-soft); border-color: #f3e09f; }
@@ -172,13 +186,14 @@
     box-shadow: var(--shadow);
   }
   .section-title {
-    font-size: 1.22rem;
+    font-size: 1.24rem;
     font-weight: 900;
     margin-bottom: 14px;
     display: flex;
     align-items: center;
     gap: 8px;
     color: #364e44;
+    letter-spacing: 0.03em;
   }
 
   /* Day Accordion */
@@ -203,7 +218,7 @@
     justify-content: space-between;
     align-items: center;
     gap: 10px;
-    font-weight: 800;
+    font-weight: 700;
     background: var(--surface);
     transition: background 0.15s;
   }
@@ -213,19 +228,19 @@
   .day-badge {
     display: inline-block;
     width: fit-content;
-    font-size: 0.76rem;
+    font-size: 0.78rem;
     color: var(--mint-dark);
     background: var(--mint-soft);
     padding: 2px 10px;
     border-radius: 999px;
-    font-weight: 800;
+    font-weight: 700;
   }
   .day-badge.fl {
     color: var(--sky-dark);
     background: var(--sky-soft);
   }
-  .day-title { font-size: 1.04rem; color: #362f29; }
-  .day-sub { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+  .day-title { font-size: 1.06rem; color: #362f29; }
+  .day-sub { font-size: 0.84rem; color: var(--muted); font-weight: 500; }
   .day-chevron {
     width: 30px;
     height: 30px;
@@ -258,7 +273,7 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-size: 0.84rem;
+    font-size: 0.85rem;
     font-weight: 700;
     padding: 7px 13px;
     border-radius: 12px;
@@ -279,7 +294,7 @@
     border-radius: 12px;
     padding: 10px 14px;
     margin-bottom: 12px;
-    font-size: 0.86rem;
+    font-size: 0.88rem;
     color: #5c4b23;
     display: none;
   }
@@ -289,41 +304,41 @@
   .timeline { display: flex; flex-direction: column; gap: 11px; }
   .tl-row {
     display: grid;
-    grid-template-columns: 110px 1fr;
+    grid-template-columns: 112px 1fr;
     gap: 12px;
     padding-bottom: 11px;
     border-bottom: 1.5px dashed var(--border);
   }
   .tl-row:last-child { border-bottom: none; padding-bottom: 0; }
   .tl-time {
-    font-size: 0.84rem;
-    font-weight: 800;
+    font-size: 0.86rem;
+    font-weight: 700;
     color: var(--peach-dark);
     font-variant-numeric: tabular-nums;
   }
   .tl-tz {
     display: block;
-    font-size: 0.72rem;
+    font-size: 0.74rem;
     color: var(--muted);
-    font-weight: 600;
+    font-weight: 500;
   }
-  .tl-content { font-size: 0.92rem; }
-  .tl-place { font-weight: 800; }
-  .tl-note { font-size: 0.84rem; color: var(--muted); margin-top: 3px; }
+  .tl-content { font-size: 0.94rem; }
+  .tl-place { font-weight: 700; }
+  .tl-note { font-size: 0.86rem; color: var(--muted); margin-top: 3px; }
   .tl-gear {
     margin-top: 7px;
     padding: 7px 12px;
     background: var(--sky-soft);
     border: 1.5px solid #c5e3f0;
     border-radius: 12px;
-    font-size: 0.82rem;
+    font-size: 0.84rem;
     color: #2f5b6e;
-    line-height: 1.5;
+    line-height: 1.55;
   }
   .pill-warn {
     display: inline-block;
-    font-size: 0.72rem;
-    font-weight: 800;
+    font-size: 0.74rem;
+    font-weight: 700;
     padding: 2px 8px;
     border-radius: 999px;
     background: var(--peach-soft);
@@ -333,8 +348,8 @@
   }
   .pill-ok {
     display: inline-block;
-    font-size: 0.72rem;
-    font-weight: 800;
+    font-size: 0.74rem;
+    font-weight: 700;
     padding: 2px 8px;
     border-radius: 999px;
     background: var(--mint-soft);
@@ -355,16 +370,16 @@
     background: var(--surface-2);
     border: 1.5px dashed #d5ccb8;
     border-radius: 14px;
-    font-size: 0.88rem;
+    font-size: 0.9rem;
   }
-  .checklist-progress { font-weight: 800; color: var(--mint-dark); }
+  .checklist-progress { font-weight: 700; color: var(--mint-dark); }
   .btn-reset {
     background: #ffffff;
     border: 1.5px solid var(--border);
     color: var(--muted);
     padding: 5px 12px;
     border-radius: 10px;
-    font-size: 0.82rem;
+    font-size: 0.84rem;
     font-weight: 700;
     cursor: pointer;
   }
@@ -386,8 +401,8 @@
     background: var(--surface);
     cursor: pointer;
     transition: background 0.15s, border-color 0.15s;
-    font-size: 0.9rem;
-    font-weight: 600;
+    font-size: 0.92rem;
+    font-weight: 500;
   }
   .confirm-item:hover { background: var(--mint-soft); border-color: var(--mint); }
   .confirm-item input[type="checkbox"] {
@@ -415,8 +430,8 @@
   .pack-group-header {
     background: var(--butter-soft);
     padding: 10px 12px;
-    font-weight: 800;
-    font-size: 0.9rem;
+    font-weight: 700;
+    font-size: 0.92rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -425,9 +440,9 @@
   .pack-cols {
     display: flex;
     gap: 12px;
-    font-size: 0.74rem;
+    font-size: 0.76rem;
     color: #8c6d23;
-    font-weight: 800;
+    font-weight: 700;
     padding-right: 4px;
   }
   .pack-cols span { width: 32px; text-align: center; }
@@ -437,7 +452,7 @@
     align-items: center;
     padding: 7px 12px;
     border-bottom: 1px dashed var(--border);
-    font-size: 0.88rem;
+    font-size: 0.9rem;
     gap: 8px;
   }
   .pack-row:last-child { border-bottom: none; }
@@ -462,7 +477,7 @@
 
   footer {
     text-align: center;
-    font-size: 0.82rem;
+    font-size: 0.84rem;
     color: var(--muted);
     margin-top: 26px;
     padding: 12px;
@@ -914,7 +929,7 @@
   </section>
 
   <footer>
-    🖍️ 最強聖誕跨年冒險手冊 · 哥斯大黎加 × 佛羅里達 · 單一離線檔案 · 零外部依賴 · Pura Vida! 祝旅途平安好玩到翻天！
+    🖍️ 最強聖誕跨年冒險手冊 · 哥斯大黎加 × 佛羅里達 · 離線可用 · Pura Vida! 祝旅途平安好玩到翻天！
   </footer>
 
 </div>
