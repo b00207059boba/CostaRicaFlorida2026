@@ -126,6 +126,57 @@
   }
   .doodle-item:hover svg { transform: translateY(-4px) rotate(-3deg); }
 
+  /* Team Illustration Card */
+  .team-card {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .team-title {
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: var(--peach-dark);
+    margin-bottom: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--peach-soft);
+    padding: 4px 16px;
+    border-radius: 999px;
+    border: 1.5px dashed var(--peach);
+  }
+  .team-img-wrapper {
+    max-width: 480px;
+    margin: 0 auto 12px;
+    background: #faf8f2;
+    border-radius: 16px;
+    padding: 12px;
+    border: 2px dashed #e2dac9;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.03);
+  }
+  .team-img-wrapper img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+  }
+  .team-caption {
+    font-size: 0.88rem;
+    color: var(--muted);
+    font-weight: 700;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
   /* Quick Nav */
   nav.quick-nav {
     display: flex;
@@ -592,6 +643,18 @@
 
 <div class="container">
 
+  <!-- 冒險三人組插畫區 -->
+  <div class="team-card">
+    <div class="team-title">🎉 最強冒險三人組 · 出動預備！ Pura Vida! ⚡</div>
+    <div class="team-img-wrapper">
+      <img src="output_5c4b28_final.png" alt="最強聖誕跨年冒險三人組插畫">
+    </div>
+    <div class="team-caption">
+      <span>Helen 🏹</span> · <span>Jeff 🦅</span> · <span>冒險隊友 💥</span>
+      <span style="color: var(--peach-dark); font-size: 0.82rem;">（2026/12/23–2027/01/02 征服雨林與佛州大作戰）</span>
+    </div>
+  </div>
+
   <nav class="quick-nav">
     <a href="#itinerary">📅 逐日冒險劇本</a>
     <a href="#pre-trip">✅ 出發前別漏掉</a>
@@ -636,7 +699,7 @@
         <div class="timeline">
           <div class="tl-row"><div class="tl-time">06:00–07:30<span class="tl-tz">CST</span></div><div class="tl-content"><span class="tl-place">前進 <a href="https://www.google.com/maps/search/?api=1&query=DFW+Airport" target="_blank">DFW 機場</a></span>：睡眼惺忪辦理國際線報到與安檢。<div class="tl-gear">👕 <strong>穿搭情報：</strong>穿得舒服像在自家沙發！寬鬆長褲＋薄外套（機上冷氣很認真在吹，落地利比里亞會變溫暖、上山又變涼），隨身包放好護照、駕照跟輕便雨衣。</div></div></div>
           <div class="tl-row"><div class="tl-time">08:55–13:00<span class="tl-tz">CST</span></div><div class="tl-content"><span class="tl-place">American Airlines AA 415</span> <span class="pill-ok">機票已鎖定</span>：把日常煩惱留在達拉斯，飛抵利比里亞（LIR）！</div></div>
-          <div class="tl-row"><div class="tl-time">13:00–14:30<span class="tl-tz">CST</span></div><div class="tl-content"><span class="tl-place">通關與領取冒險戰車（Sixt）</span>：領行李、蓋入境章、啟動哥斯大黎加自駕副本。</div></div>
+          <div class="tl-row"><div class="tl-time">13:00–14:30<span class="tl-tz">CST</span></div><div class="tl-content"><span class="tl-place">通關與領取冒險戰車（Sixt）</span>：領行李、蓋入境章、啟動哥斯大黎加自駕副本.</div></div>
           <div class="tl-row"><div class="tl-time">14:30–17:30<span class="tl-tz">CST</span></div><div class="tl-content"><span class="tl-place">自駕殺往 Monteverde</span>：約 3 小時，末段進入蜿蜒山路，約 17:25 天黑，請溫柔駕駛別飆車喔。<div class="tl-gear">🎒 <strong>車上神隊友：</strong>墨鏡、防曬袖套（擋西曬）、水瓶與薄外套（越開越高會涼涼的）。</div></div></div>
           <div class="tl-row"><div class="tl-time">17:30–21:00<span class="tl-tz">CST</span></div><div class="tl-content"><span class="tl-place"><a href="https://www.google.com/maps/search/?api=1&query=Hotel+con+Corazon+Monteverde" target="_blank">Hotel con Corazón Monteverde</a></span>：Check-in、覓食，早點睡覺明天要去當早起鳥兒！</div></div>
         </div>
@@ -719,7 +782,7 @@
         <div class="timeline">
           <div class="tl-row"><div class="tl-time">08:00–09:30<span class="tl-tz">CST</span></div><div class="tl-content"><span class="tl-place"><a href="https://www.google.com/maps/search/?api=1&query=Mirador+El+Silencio+La+Fortuna" target="_blank">Mirador El Silencio</a></span>：神級對調成功！趁早上 8 點火山還沒披上雲霧被子、又是大順光，快衝來拍張鎮場美照！（民宿無早餐，出發前記得先嗑點輕食或咖啡）<div class="tl-gear">👕 <strong>健行裝備：</strong><strong>Merrell 登山鞋</strong>＋透氣排汗衣褲＋<strong>防曬袖套</strong>；必帶<strong>望遠鏡</strong>、雨具、防蚊液與水。</div></div></div>
           <div class="tl-row"><div class="tl-time">10:00–12:00<span class="tl-tz">CST</span></div><div class="tl-content"><span class="tl-place">Sloth Tour with Armando（Bogarin Trail）</span> <span class="pill-ok">已改 10:00 · 3 人同行</span><div class="tl-note">前往 <strong><a href="https://www.google.com/maps/search/?api=1&query=Bogarin+Trail+La+Fortuna" target="_blank">Bogarin Trail</a></strong> 尋找野生慢動作大師樹懶（約 2 小時）；費用 <strong>$40 USD / 人（現金支付）</strong>；集合點：<strong><a href="https://www.google.com/maps/search/?api=1&query=Arenal+Xilopalo+Hotel+La+Fortuna" target="_blank">Arenal Xiloaplo Hotel</a></strong>。</div><div class="tl-gear">👕 <strong>找樹懶法寶：</strong><strong>Merrell 登山鞋</strong>、防蚊液、雨衣／雨傘、<strong>望遠鏡</strong>、美金現鈔（$120）。</div></div></div>
-          <div class="tl-row"><div class="tl-time">12:00–13:00<span class="tl-tz">CST</span></div><div class="tl-content"><span class="tl-place">午餐與喘口氣時間</span>：從容吃點東西，順便移動前往莊園。</div></div>
+          <div class="tl-row"><div class="tl-time">12:00–13:30<span class="tl-tz">CST</span></div><div class="tl-content"><span class="tl-place">午餐與喘口氣時間</span>：從容吃點東西，順便移動前往莊園。</div></div>
           <div class="tl-row"><div class="tl-time">13:00–15:30<span class="tl-tz">CST</span></div><div class="tl-content"><span class="tl-place"><a href="https://www.google.com/maps/search/?api=1&query=North+Fields+Coffee+and+Chocolate+Tour" target="_blank">North Fields Coffee &amp; Chocolate Tour</a></span> <span class="pill-ok">已預約</span>：咖啡、巧克力與甘蔗一次滿足，幸福感破表！<div class="tl-gear">👕 <strong>輕裝即可：</strong>好走鞋款、防蚊液與防曬。</div></div></div>
           <div class="tl-row"><div class="tl-time">15:30–17:30<span class="tl-tz">CST</span></div><div class="tl-content"><span class="tl-place">自由時間：回民宿當馬鈴薯 或 再去泡另一個溫泉</span> <span class="pill-ok">隨你開心</span><div class="tl-note">視 12/25 去了哪間，今天可以補泡 <a href="https://www.google.com/maps/search/?api=1&query=Baldi+Hot+Springs+La+Fortuna" target="_blank">Baldi Hot Springs</a>、<a href="https://www.google.com/maps/search/?api=1&query=Termales+El+Choyin+La+Fortuna" target="_blank">El Choyin</a> 或 <a href="https://maps.app.goo.gl/cqXkj74CrQEsn1Fg6" target="_blank">Hot Springs Pura Vida</a>。</div><div class="tl-gear">👕 <strong>要泡湯就帶：</strong><strong>泳衣</strong>、<strong>KEEN 護趾水鞋</strong>、<strong>20L Dry Bag</strong>、換洗衣物、手機防水袋、防蚊液。</div></div></div>
           <div class="tl-row"><div class="tl-time">19:00–21:00<span class="tl-tz">CST</span></div><div class="tl-content"><span class="tl-place"><a href="https://www.google.com/maps/search/?api=1&query=Restaurante+Travesia+La+Fortuna" target="_blank">Restaurante Travesía</a></span> <span class="pill-ok">已訂位 3 位</span><div class="tl-note">最多保留 10 分鐘，碳烤美食吃起來！</div></div></div>
@@ -901,7 +964,7 @@
           <div class="tl-row"><div class="tl-time">06:30–07:00<span class="tl-tz">EST</span></div><div class="tl-content"><span class="tl-place">飯店早餐</span> <span class="pill-ok">含早餐</span> <span class="pill-warn">參考 06:30–09:30</span>：週末早餐可能 07:00 才開，來不及就先出發再補吃！</div></div>
           <div class="tl-row"><div class="tl-time">07:30–08:00<span class="tl-tz">EST</span></div><div class="tl-content"><span class="tl-place"><a href="https://www.google.com/maps/search/?api=1&query=Blue+Spring+State+Park+Orange+City+FL" target="_blank">Blue Spring State Park</a></span> <span class="pill-ok">已預約 #25115091</span><div class="tl-note">Check-In 08:00 至 Sunset｜專屬車位：<strong>Standard Parking Space - P 067</strong>（不用跟別人緊張排隊啦！州立公園不適用聯邦年票，需另付門票）。</div></div></div>
           <div class="tl-row"><div class="tl-time">08:00–12:00<span class="tl-tz">EST</span></div><div class="tl-content">木棧道欣賞胖嘟嘟的水中馬鈴薯「海牛」！（木棧道區禁泳，用眼睛跟相機融化就好）<div class="tl-gear">👕 <strong>保暖穿搭：</strong>1 月清晨有點涼（10–16°C），記得<strong>洋蔥式穿搭</strong>；戴<strong>墨鏡</strong>可以去除水面反光，海牛看得更清楚！</div></div></div>
-          <div class="tl-row"><div class="tl-time">13:30–17:30<span class="tl-tz">EST</span></div><div class="tl-content">前往 <a href="https://www.google.com/maps/search/?api=1&query=Orlando+International+Airport" target="_blank">MCO 機場</a>加油還車、報到與安檢。</div></div>
+          <div class="tl-row"><div class="tl-time">13:30–17:30<span class="tl-tz">EST</span></div><div class="tl-content">前往 <a href="https://www.google.com/maps/search/?api=1&query=Orlando+International+Airport" target="_blank">MCO 機場</a>加油還車、報到與安檢.</div></div>
           <div class="tl-row"><div class="tl-time">19:25–21:20<span class="tl-tz">EST → CST</span></div><div class="tl-content"><span class="tl-place">Southwest WN 1359</span> <span class="pill-ok">已確認</span>：降落 Dallas Love Field（DAL），最強聖誕跨年冒險圓滿通關！🎉</div></div>
         </div>
       </div>
